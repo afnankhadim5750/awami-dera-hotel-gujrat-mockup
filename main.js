@@ -1,0 +1,10 @@
+const t=document.querySelector("[data-menu-toggle]"),m=document.querySelector("[data-mobile-menu]");
+t.addEventListener("click",()=>{const open=m.hidden;m.hidden=!open;t.setAttribute("aria-expanded",open);});
+m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{m.hidden=true;t.setAttribute("aria-expanded","false");}));
+const links=[...document.querySelectorAll(".desk a")];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id));}})},{rootMargin:"-40% 0px -55% 0px"});
+["eat","menu","hall","photos","find"].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+const lb=document.querySelector(".lightbox"),lbi=lb.querySelector("img");
+document.querySelectorAll(".g").forEach(b=>b.addEventListener("click",()=>{lbi.src=b.dataset.full;lb.hidden=false;}));
+lb.addEventListener("click",()=>{lb.hidden=true;lbi.src="";});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true;});
